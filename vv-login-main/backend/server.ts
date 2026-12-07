@@ -5,7 +5,7 @@ import authRoutes from "./routes/auth";
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
-const allowedOrigins = (process.env.FRONTEND_ORIGIN ?? "http://localhost:5173")
+const allowedOrigins = (process.env.FRONTEND_ORIGIN ?? "http://vvworkshop.duckdns.org:5173")
   .split(",")
   .map((origin) => origin.trim())
   .filter(Boolean);
@@ -25,7 +25,7 @@ try {
   await mongoose.connect(mongoUri);
   console.log(`Connected to MongoDB Atlas at ${mongoose.connection.host}/${mongoose.connection.name}`);
   app.listen(PORT, () => {
-    console.log(`VV Login API is running at http://localhost:${PORT}`);
+    console.log(`VV Login API is running at http://vvworkshop.duckdns.org:${PORT}`);
   });
 } catch (err) {
   const message = err instanceof Error ? err.message : String(err);
